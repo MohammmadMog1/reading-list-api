@@ -74,9 +74,7 @@ test("Server should start and respond", async (t) => {
 
 //GET /books with query parameters
 test("GET /books should return the books list", async () => {
-  const response = await fetch(
-    `${BASE_URL}/books`,
-  );
+  const response = await fetch(`${BASE_URL}/books`);
 
   const data = await response.json();
 
@@ -88,16 +86,12 @@ test("GET /books should return the books list", async () => {
 
 //GET /books/:id
 test("GET /books/:id should return a specific book", async () => {
-  const listResponse = await fetch(
-    `${BASE_URL}/books`,
-  );
+  const listResponse = await fetch(`${BASE_URL}/books`);
 
   const { data: books } = await listResponse.json();
   const bookId = books[0].id;
 
-  const response = await fetch(
-    `${BASE_URL}/books/${bookId}`,
-  );
+  const response = await fetch(`${BASE_URL}/books/${bookId}`);
 
   const book = await response.json();
 
@@ -107,22 +101,19 @@ test("GET /books/:id should return a specific book", async () => {
 
 //POST /books
 test("POST /books should create a new book", async () => {
-  const response = await fetch(
-    `http://localhost:${server.address().port}/books`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title: "Clean Code",
-        author: "Robert C. Martin",
-        status: "planned",
-        rating: 5,
-        tags: ["programming", "software"],
-      }),
+  const response = await fetch(`${BASE_URL}/books`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
     },
-  );
+    body: JSON.stringify({
+      title: "Clean Code",
+      author: "Robert C. Martin",
+      status: "planned",
+      rating: 5,
+      tags: ["programming", "software"],
+    }),
+  });
 
   const data = await response.json();
 
@@ -138,19 +129,16 @@ test("POST /books should create a new book", async () => {
 
 //POST /books with invalid data
 test("POST /books should reject invalid book data", async () => {
-  const response = await fetch(
-    `http://localhost:${server.address().port}/books`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        author: "Robert C. Martin",
-        status: "planned",
-      }),
+  const response = await fetch(`${BASE_URL}/books`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
     },
-  );
+    body: JSON.stringify({
+      author: "Robert C. Martin",
+      status: "planned",
+    }),
+  });
 
   const data = await response.json();
 
@@ -161,26 +149,21 @@ test("POST /books should reject invalid book data", async () => {
 
 //PATCH /books/:id
 test("PATCH /books/:id should update an existing book", async () => {
-  const listResponse = await fetch(
-    `http://localhost:${server.address().port}/books`,
-  );
+  const listResponse = await fetch(`${BASE_URL}/books`);
 
   const { data: books } = await listResponse.json();
   const bookId = books[0].id;
 
-  const response = await fetch(
-    `http://localhost:${server.address().port}/books/${bookId}`,
-    {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title: "Clean Code - Updated",
-        status: "reading",
-      }),
+  const response = await fetch(`${BASE_URL}/books/${bookId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
     },
-  );
+    body: JSON.stringify({
+      title: "Clean Code - Updated",
+      status: "reading",
+    }),
+  });
 
   const updatedBook = await response.json();
 
@@ -192,34 +175,25 @@ test("PATCH /books/:id should update an existing book", async () => {
 
 //DELETE /books/:id
 test("DELETE /books/:id should delete an existing book", async () => {
-  const listResponse = await fetch(
-    `http://localhost:${server.address().port}/books`,
-  );
+  const listResponse = await fetch(`${BASE_URL}/books`);
 
   const { data: books } = await listResponse.json();
   const bookId = books[0].id;
 
-  const response = await fetch(
-    `http://localhost:${server.address().port}/books/${bookId}`,
-    {
-      method: "DELETE",
-    },
-  );
+  const response = await fetch(`${BASE_URL}/books/${bookId}`, {
+    method: "DELETE",
+  });
 
   assert.equal(response.status, 204);
 
-  const getResponse = await fetch(
-    `http://localhost:${server.address().port}/books/${bookId}`,
-  );
+  const getResponse = await fetch(`${BASE_URL}/books/${bookId}`);
 
   assert.equal(getResponse.status, 404);
 });
 
 //GET /books/:id for non-existing book 404
 test("GET /books/:id should return 404 for a non-existing book", async () => {
-  const response = await fetch(
-    `http://localhost:${server.address().port}/books/non-existing-id`,
-  );
+  const response = await fetch(`${BASE_URL}/books/non-existing-id`);
 
   const data = await response.json();
 
@@ -229,12 +203,9 @@ test("GET /books/:id should return 404 for a non-existing book", async () => {
 
 //405 – Method Not Allowed
 test("Unsupported HTTP methods should return 405", async () => {
-  const response = await fetch(
-    `http://localhost:${server.address().port}/books`,
-    {
-      method: "PUT",
-    },
-  );
+  const response = await fetch(`${BASE_URL}/books`, {
+    method: "PUT",
+  });
 
   assert.equal(response.status, 405);
   assert.equal(response.headers.get("allow"), "GET, POST");
@@ -242,9 +213,7 @@ test("Unsupported HTTP methods should return 405", async () => {
 
 //GET /books with pagination
 test("GET /books should support pagination", async () => {
-  const response = await fetch(
-    `http://localhost:${server.address().port}/books?page=1&limit=2`,
-  );
+  const response = await fetch(`${BASE_URL}/books?page=1&limit=2`);
 
   const result = await response.json();
 

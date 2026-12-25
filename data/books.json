@@ -13,45 +13,6 @@
     "updatedAt": "2026-12-25T13:00:41.870Z"
   },
   {
-    "id": "71205591-f92d-4fb2-bfe5-a5221d786ec7",
-    "title": "Clean Code",
-    "author": "Robert C. Martin",
-    "status": "planned",
-    "rating": 5,
-    "tags": [
-      "programming",
-      "software"
-    ],
-    "createdAt": "2026-12-25T13:01:15.525Z",
-    "updatedAt": "2026-12-25T13:01:15.525Z"
-  },
-  {
-    "id": "ea1fa57d-851f-4071-a34d-176c10d1a341",
-    "title": "Clean Code",
-    "author": "Robert C. Martin",
-    "status": "planned",
-    "rating": 5,
-    "tags": [
-      "programming",
-      "software"
-    ],
-    "createdAt": "2026-12-25T13:01:46.962Z",
-    "updatedAt": "2026-12-25T13:01:46.962Z"
-  },
-  {
-    "id": "5c858c3b-e1ea-4e1e-8d46-594fe286bafe",
-    "title": "Clean Code",
-    "author": "Robert C. Martin",
-    "status": "planned",
-    "rating": 5,
-    "tags": [
-      "programming",
-      "software"
-    ],
-    "createdAt": "2026-12-25T13:02:39.185Z",
-    "updatedAt": "2026-12-25T13:02:39.185Z"
-  },
-  {
     "id": "1ae60cbf-c76e-4df3-a603-852f3b2c326f",
     "title": "Clean Code",
     "author": "Robert C. Martin",
@@ -91,7 +52,7 @@
     "updatedAt": "2026-12-25T13:07:41.285Z"
   },
   {
-    "id": "4a6eb617-4904-4b85-985e-348fb4ada4cf",
+    "id": "f8e7c9d6-5b1e-4f3a-9c2e-1f2b3c4d5e6f",
     "title": "Clean Code",
     "author": "Robert C. Martin",
     "status": "planned",
@@ -100,46 +61,7 @@
       "programming",
       "software"
     ],
-    "createdAt": "2026-12-25T13:09:17.505Z",
-    "updatedAt": "2026-12-25T13:09:17.505Z"
-  },
-  {
-    "id": "a19630a3-54a4-4ab4-ad3a-cb11478ea820",
-    "title": "Clean Code",
-    "author": "Robert C. Martin",
-    "status": "planned",
-    "rating": 5,
-    "tags": [
-      "programming",
-      "software"
-    ],
-    "createdAt": "2026-12-25T13:35:02.006Z",
-    "updatedAt": "2026-12-25T13:35:02.006Z"
-  },
-  {
-    "id": "24521e96-6902-427a-92af-b68d7075e9db",
-    "title": "Clean Code",
-    "author": "Robert C. Martin",
-    "status": "planned",
-    "rating": 5,
-    "tags": [
-      "programming",
-      "software"
-    ],
-    "createdAt": "2026-12-25T13:35:35.355Z",
-    "updatedAt": "2026-12-25T13:35:35.355Z"
-  },
-  {
-    "id": "bac48cef-775b-4c5d-8f38-b3e81248abf8",
-    "title": "Clean Code",
-    "author": "Robert C. Martin",
-    "status": "planned",
-    "rating": 5,
-    "tags": [
-      "programming",
-      "software"
-    ],
-    "createdAt": "2026-12-25T13:36:31.098Z",
-    "updatedAt": "2026-12-25T13:36:31.098Z"
+    "createdAt": "2026-12-25T13:08:41.285Z",
+    "updatedAt": "2026-12-25T13:08:41.285Z"
   }
 ]
