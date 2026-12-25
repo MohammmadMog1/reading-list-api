@@ -1,0 +1,14 @@
+{
+  "name": "reading-list-api",
+  "version": "1.0.0",
+  "description": "A REST API for managing a personal reading list using Node.js built-in modules",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "Mohammed Al-Moghrabi",
+  "license": "ISC",
+  "type": "commonjs"
+}

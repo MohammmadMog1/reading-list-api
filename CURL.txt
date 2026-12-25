@@ -1,0 +1,7 @@
+curl.exe http://localhost:3000/books
+    
+curl.exe -i -X PUT http://localhost:3000/books
+
+curl.exe -X POST http://localhost:3000/books `
+  -H "Content-Type: application/json" `
+  -d '{\"title\":\"Clean Code\",\"author\":\"Robert C. Martin\",\"status\":\"reading\",\"rating\":5,\"tags\":[\"programming\"]}'
